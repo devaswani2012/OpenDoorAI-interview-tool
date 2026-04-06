@@ -36,6 +36,7 @@ The product is aimed at helping candidates improve:
 
 ```bash
 python3 -m http.server 8000
+```
 
 ### Link
 https://open-door-ai-interview-tool.vercel.app
