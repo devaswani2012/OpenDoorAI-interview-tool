@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Coach Prototype</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --panel-soft: #f9fbff;
+      --text: #122033;
+      --muted: #607089;
+      --border: #dbe4f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #0f766e;
+      --success-soft: #ecfdf5;
+      --blue-soft: #eff6ff;
+      --blue-border: #cfe0ff;
+      --amber-soft: #fff7ed;
+      --amber-border: #fed7aa;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.08), transparent 30%),
+        radial-gradient(circle at top right, rgba(15, 118, 110, 0.06), transparent 25%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--primary);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .session-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .session-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .session-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .session-value {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .card.soft {
+      background: var(--panel-soft);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .section-caption {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .status-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--success);
+      background: var(--success-soft);
+      border: 1px solid rgba(15, 118, 110, 0.15);
+      border-radius: 999px;
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      transform: none;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: white;
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .secondary-btn {
+      background: #e8eef9;
+      color: #1e3a8a;
+    }
+
+    .danger-btn {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .question-box {
+      min-height: 110px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: white;
+      padding: 18px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .placeholder {
+      color: var(--muted);
+    }
+
+    label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      font: inherit;
+      line-height: 1.6;
+      color: var(--text);
+      background: white;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .helper-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .metric-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .metric-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .coach-tip {
+      margin-top: 16px;
+      background: var(--purple-soft);
+      border: 1px solid var(--purple-border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .coach-tip-title {
+      margin: 0 0 10px 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .coach-tip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .coach-step {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(139, 92, 246, 0.18);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .coach-step-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #6d28d9;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .coach-step-text {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .results {
+      display: none;
+      gap: 18px;
+    }
+
+    .results.visible {
+      display: grid;
+    }
+
+    .score-panel {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 18px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 16px;
+    }
+
+    .score-circle {
+      width: 128px;
+      height: 128px;
+      border-radius: 999px;
+      border: 10px solid rgba(37, 99, 235, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      margin: 0 auto;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .score-value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-align: center;
+    }
+
+    .score-meta {
+      display: grid;
+      gap: 8px;
+    }
+
+    .score-label {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .score-headline {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .score-description {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+
+    .feedback-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .feedback-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: white;
+    }
+
+    .feedback-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--primary);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .feedback-text {
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .follow-up-box {
+      border: 1px solid var(--amber-border);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--amber-soft);
+      line-height: 1.7;
+    }
+
+    .follow-up-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #9a3412;
+      margin-bottom: 8px;
+    }
+
+    .follow-up-text {
+      margin: 0;
+    }
+
+    .loading-text,
+    .success-text {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .loading-text {
+      color: var(--primary);
+    }
+
+    .error-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      border-radius: 12px;
+      color: #b91c1c;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .success-text {
+      color: var(--success);
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .tiny-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      .session-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .coach-tip-grid,
+      .metrics-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .score-panel {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 24px 14px 60px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .score-circle {
+        width: 110px;
+        height: 110px;
+      }
+
+      .score-value {
+        font-size: 1.6rem;
+      }
+
+      .coach-tip-grid,
+      .metrics-row,
+      .session-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="eyebrow">AI Interview Coaching Prototype</div>
+      <h1>Practice interview answers with instant structured feedback</h1>
+      <p class="subtitle">
+        Get a realistic interview question, write your answer, and receive a score,
+        coaching feedback, and a follow-up question to help you improve your clarity,
+        structure, and confidence.
+      </p>
+    </section>
+
+    <section class="session-bar">
+      <div class="session-pill">
+        <div class="session-label">Session State</div>
+        <div id="sessionState" class="session-value">Waiting to start</div>
+      </div>
+      <div class="session-pill">
+        <div class="session-label">Question Loaded</div>
+        <div id="questionStatus" class="session-value">No</div>
+      </div>
+      <div class="session-pill">
+        <div class="session-label">Feedback Ready</div>
+        <div id="feedbackStatus" class="session-value">No</div>
+      </div>
+      <div class="session-pill">
+        <div class="session-label">API Endpoint</div>
+        <div id="apiStatus" class="session-value">Configured</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">1. Interview Question</h2>
+            <p class="section-caption">Start by generating a question from the backend.</p>
+          </div>
+          <div class="status-badge">Backend Connected</div>
+        </div>
+
+        <div id="questionBox" class="question-box">
+          <span class="placeholder">No question loaded yet. Click the button below to begin.</span>
+        </div>
+
+        <div class="button-row" style="margin-top: 16px;">
+          <button id="getQuestionBtn" class="primary-btn">Get Interview Question</button>
+          <button id="resetSessionBtn" class="danger-btn" type="button">Start New Practice</button>
+        </div>
+
+        <div id="questionLoading" class="loading-text" style="display:none;">Loading question...</div>
+        <div id="questionError" class="error-box"></div>
+      </section>
+
+      <section class="card soft">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">2. Your Answer</h2>
+            <p class="section-caption">Write a strong interview response in your own words.</p>
+          </div>
+        </div>
+
+        <label for="answerInput">Candidate Answer</label>
+        <textarea
+          id="answerInput"
+          placeholder="Type your response here. Aim for a clear structure: situation, action, and outcome."
+        ></textarea>
+
+        <div class="helper-row">
+          <span id="charCount">0 characters</span>
+          <span id="answerHint">Load a question first, then write your answer.</span>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-card">
+            <div class="metric-label">Word Count</div>
+            <div id="wordCount" class="metric-value">0 words</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Estimated Speaking Time</div>
+            <div id="speakingTime" class="metric-value">0 sec</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Coaching Signal</div>
+            <div id="coachingSignal" class="metric-value">Start writing</div>
+          </div>
+        </div>
+
+        <div class="coach-tip">
+          <h3 class="coach-tip-title">A strong spoken answer usually follows this flow</h3>
+          <div class="coach-tip-grid">
+            <div class="coach-step">
+              <div class="coach-step-label">Situation</div>
+              <p class="coach-step-text">Set context quickly so the interviewer understands the example.</p>
+            </div>
+            <div class="coach-step">
+              <div class="coach-step-label">Task</div>
+              <p class="coach-step-text">Explain the goal, challenge, or responsibility you had.</p>
+            </div>
+            <div class="coach-step">
+              <div class="coach-step-label">Action</div>
+              <p class="coach-step-text">Describe what you specifically did, not just what the team did.</p>
+            </div>
+            <div class="coach-step">
+              <div class="coach-step-label">Result</div>
+              <p class="coach-step-text">End with an outcome, lesson, or measurable impact.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="button-row" style="margin-top: 16px;">
+          <button id="submitAnswerBtn" class="primary-btn" disabled>Submit Answer</button>
+          <button id="clearBtn" class="secondary-btn" type="button" disabled>Clear</button>
+        </div>
+
+        <div id="answerLoading" class="loading-text" style="display:none;">Evaluating answer...</div>
+        <div id="answerError" class="error-box"></div>
+      </section>
+
+      <section id="feedbackSection" class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">3. Coaching Feedback</h2>
+            <p class="section-caption">Review your score, feedback, and follow-up prompt.</p>
+          </div>
+        </div>
+
+        <div id="results" class="results">
+          <div class="score-panel">
+            <div class="score-circle">
+              <div id="scoreValue" class="score-value">--</div>
+            </div>
+
+            <div class="score-meta">
+              <p class="score-label">Interview Answer Score</p>
+              <h3 id="scoreHeadline" class="score-headline">Your coaching result</h3>
+              <p id="scoreDescription" class="score-description">
+                Submit an answer to get structured coaching feedback.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-title" style="margin-bottom: 10px;">Coaching feedback</h3>
+            <div id="feedbackGrid" class="feedback-grid"></div>
+          </div>
+
+          <div>
+            <h3 class="section-title" style="margin-bottom: 10px;">Suggested follow-up question</h3>
+            <div class="follow-up-box">
+              <div class="follow-up-label">Next practice prompt</div>
+              <p id="followUpText" class="follow-up-text"></p>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button id="copyFeedbackBtn" class="primary-btn" type="button">Copy Feedback</button>
+            <button id="tryAnotherBtn" class="secondary-btn" type="button">Try Another Question</button>
+          </div>
+        </div>
+
+        <div id="resultsPlaceholder" class="footer-note">
+          Feedback will appear here after you submit an answer.
+        </div>
+
+        <div id="resultsSuccess" class="success-text" style="display:none;"></div>
+        <div class="tiny-note">
+          Deployment note: when you publish this later, the only frontend value you should usually need to update is the API URL in the JavaScript config near the top of the script.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      API_URL: "https://qeozax04kh.execute-api.us-east-1.amazonaws.com/default/interview-prototype"
+    };
+
+    let currentQuestion = "";
+    let currentGuidelines = [];
+    let latestEvaluation = null;
+
+    const questionBox = document.getElementById("questionBox");
+    const answerInput = document.getElementById("answerInput");
+    const getQuestionBtn = document.getElementById("getQuestionBtn");
+    const submitAnswerBtn = document.getElementById("submitAnswerBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const tryAnotherBtn = document.getElementById("tryAnotherBtn");
+    const copyFeedbackBtn = document.getElementById("copyFeedbackBtn");
+    const resetSessionBtn = document.getElementById("resetSessionBtn");
+
+    const questionLoading = document.getElementById("questionLoading");
+    const answerLoading = document.getElementById("answerLoading");
+    const questionError = document.getElementById("questionError");
+    const answerError = document.getElementById("answerError");
+
+    const results = document.getElementById("results");
+    const resultsPlaceholder = document.getElementById("resultsPlaceholder");
+    const resultsSuccess = document.getElementById("resultsSuccess");
+    const feedbackSection = document.getElementById("feedbackSection");
+
+    const scoreValue = document.getElementById("scoreValue");
+    const scoreHeadline = document.getElementById("scoreHeadline");
+    const scoreDescription = document.getElementById("scoreDescription");
+    const feedbackGrid = document.getElementById("feedbackGrid");
+    const followUpText = document.getElementById("followUpText");
+
+    const charCount = document.getElementById("charCount");
+    const wordCount = document.getElementById("wordCount");
+    const speakingTime = document.getElementById("speakingTime");
+    const coachingSignal = document.getElementById("coachingSignal");
+    const answerHint = document.getElementById("answerHint");
+
+    const sessionState = document.getElementById("sessionState");
+    const questionStatus = document.getElementById("questionStatus");
+    const feedbackStatus = document.getElementById("feedbackStatus");
+    const apiStatus = document.getElementById("apiStatus");
+
+    function updateSessionBar() {
+      questionStatus.textContent = currentQuestion ? "Yes" : "No";
+      feedbackStatus.textContent = latestEvaluation ? "Yes" : "No";
+      apiStatus.textContent = CONFIG.API_URL ? "Configured" : "Missing";
+
+      if (!currentQuestion && !latestEvaluation) {
+        sessionState.textContent = "Waiting to start";
+      } else if (currentQuestion && !latestEvaluation && !answerInput.value.trim()) {
+        sessionState.textContent = "Question ready";
+      } else if (currentQuestion && !latestEvaluation && answerInput.value.trim()) {
+        sessionState.textContent = "Answer in progress";
+      } else if (latestEvaluation) {
+        sessionState.textContent = "Feedback complete";
+      }
+    }
+
+    function setQuestionLoading(isLoading) {
+      questionLoading.style.display = isLoading ? "block" : "none";
+      getQuestionBtn.disabled = isLoading;
+    }
+
+    function setAnswerLoading(isLoading) {
+      answerLoading.style.display = isLoading ? "block" : "none";
+      submitAnswerBtn.disabled = isLoading || !canSubmit();
+      clearBtn.disabled = isLoading || answerInput.value.trim().length === 0;
+    }
+
+    function showQuestionError(message) {
+      questionError.textContent = message;
+      questionError.style.display = message ? "block" : "none";
+    }
+
+    function showAnswerError(message) {
+      answerError.textContent = message;
+      answerError.style.display = message ? "block" : "none";
+    }
+
+    function resetResults() {
+      results.classList.remove("visible");
+      feedbackGrid.innerHTML = "";
+      followUpText.textContent = "";
+      scoreValue.textContent = "--";
+      scoreHeadline.textContent = "Your coaching result";
+      scoreDescription.textContent = "Submit an answer to get structured coaching feedback.";
+      resultsPlaceholder.style.display = "block";
+      resultsSuccess.style.display = "none";
+      resultsSuccess.textContent = "";
+      latestEvaluation = null;
+      updateSessionBar();
+    }
+
+    function getWords(text) {
+      const trimmed = text.trim();
+      return trimmed ? trimmed.split(/\s+/).length : 0;
+    }
+
+    function getEstimatedSpeakingTime(words) {
+      const seconds = Math.round((words / 130) * 60);
+      if (seconds < 60) {
+        return `${seconds} sec`;
+      }
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = seconds % 60;
+      return `${minutes} min ${remainingSeconds} sec`;
+    }
+
+    function getCoachingSignal(words) {
+      if (words === 0) return "Start writing";
+      if (words < 30) return "Too short";
+      if (words < 80) return "Good start";
+      if (words <= 180) return "Strong practice length";
+      return "Consider tightening";
+    }
+
+    function updateWritingMetrics() {
+      const text = answerInput.value;
+      const characters = text.length;
+      const words = getWords(text);
+
+      charCount.textContent = `${characters} character${characters === 1 ? "" : "s"}`;
+      wordCount.textContent = `${words} word${words === 1 ? "" : "s"}`;
+      speakingTime.textContent = getEstimatedSpeakingTime(words);
+      coachingSignal.textContent = getCoachingSignal(words);
+      updateSessionBar();
+    }
+
+    function canSubmit() {
+      return currentQuestion.trim().length > 0 && answerInput.value.trim().length > 0;
+    }
+
+    function updateActionButtons() {
+      submitAnswerBtn.disabled = !canSubmit();
+      clearBtn.disabled = answerInput.value.trim().length === 0;
+      copyFeedbackBtn.disabled = !latestEvaluation;
+    }
+
+    function updateAnswerHint() {
+      const words = getWords(answerInput.value);
+
+      if (!currentQuestion) {
+        answerHint.textContent = "Load a question first, then write your answer.";
+      } else if (!answerInput.value.trim()) {
+        answerHint.textContent = "Question loaded. Write your answer, then submit for coaching.";
+      } else if (words < 30) {
+        answerHint.textContent = "Try adding more detail so your answer sounds complete.";
+      } else if (words <= 180) {
+        answerHint.textContent = "This is in a strong range for a spoken practice answer.";
+      } else {
+        answerHint.textContent = "You may want to tighten this so it sounds sharper out loud.";
+      }
+    }
+
+    function getScoreHeadline(score) {
+      if (typeof score === "number") {
+        if (score >= 8) return "Strong answer foundation";
+        if (score >= 6) return "Promising answer with room to sharpen";
+        return "Needs more structure and specificity";
+      }
+      return "Your coaching result";
+    }
+
+    function getScoreDescription(score) {
+      if (typeof score === "number") {
+        if (score >= 8) {
+          return "You are showing a solid base. Focus on making your examples sharper and more memorable.";
+        }
+        if (score >= 6) {
+          return "You have the right idea, but the answer can be clearer, tighter, and more outcome-focused.";
+        }
+        return "This answer likely needs clearer structure, more concrete detail, and a stronger conclusion.";
+      }
+      return "Submit an answer to get structured coaching feedback.";
+    }
+
+    function normalizeScore(rawScore) {
+      if (typeof rawScore === "number") return rawScore;
+      if (typeof rawScore === "string") {
+        const parsed = parseFloat(rawScore);
+        if (!Number.isNaN(parsed)) return parsed;
+      }
+      return null;
+    }
+
+    function renderFeedbackCards(feedback) {
+      feedbackGrid.innerHTML = "";
+
+      if (!feedback.length) {
+        const card = document.createElement("div");
+        card.className = "feedback-card";
+
+        const number = document.createElement("div");
+        number.className = "feedback-number";
+        number.textContent = "1";
+
+        const text = document.createElement("p");
+        text.className = "feedback-text";
+        text.textContent = "No feedback bullets were returned.";
+
+        card.appendChild(number);
+        card.appendChild(text);
+        feedbackGrid.appendChild(card);
+        return;
+      }
+
+      feedback.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "feedback-card";
+
+        const number = document.createElement("div");
+        number.className = "feedback-number";
+        number.textContent = index + 1;
+
+        const text = document.createElement("p");
+        text.className = "feedback-text";
+        text.textContent = item;
+
+        card.appendChild(number);
+        card.appendChild(text);
+        feedbackGrid.appendChild(card);
+      });
+    }
+
+    async function getInterviewQuestion() {
+      showQuestionError("");
+      showAnswerError("");
+      resetResults();
+      resultsSuccess.style.display = "none";
+      setQuestionLoading(true);
+
+      try {
+        const response = await fetch(CONFIG.API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            action: "get_question"
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        currentQuestion = data.question || "";
+        currentGuidelines = Array.isArray(data.guidelines) ? data.guidelines : [];
+
+        if (!currentQuestion) {
+          throw new Error("No question was returned from the API.");
+        }
+
+        questionBox.textContent = currentQuestion;
+        answerInput.focus();
+        updateAnswerHint();
+        updateActionButtons();
+        updateSessionBar();
+      } catch (error) {
+        console.error("Error getting question:", error);
+        showQuestionError("Could not load a question. Please try again.");
+        questionBox.innerHTML = '<span class="placeholder">No question loaded yet. Click the button below to begin.</span>';
+        currentQuestion = "";
+        currentGuidelines = [];
+        updateSessionBar();
+      } finally {
+        setQuestionLoading(false);
+      }
+    }
+
+    async function submitAnswer() {
+      showAnswerError("");
+
+      const answer = answerInput.value.trim();
+
+      if (!currentQuestion) {
+        showAnswerError("Please get an interview question first.");
+        return;
+      }
+
+      if (!answer) {
+        showAnswerError("Please type an answer before submitting.");
+        return;
+      }
+
+      setAnswerLoading(true);
+
+      try {
+        const response = await fetch(CONFIG.API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            action: "evaluate_answer",
+            question: currentQuestion,
+            guidelines: currentGuidelines,
+            answer: answer
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        const rawScore = data.score ?? "N/A";
+        const numericScore = normalizeScore(rawScore);
+        const feedback = Array.isArray(data.feedback) ? data.feedback : [];
+        const followUpQuestion = data.follow_up_question || "No follow-up question returned.";
+
+        latestEvaluation = {
+          score: rawScore,
+          feedback,
+          followUpQuestion,
+          question: currentQuestion,
+          answer
+        };
+
+        scoreValue.textContent = rawScore;
+        scoreHeadline.textContent = getScoreHeadline(numericScore);
+        scoreDescription.textContent = getScoreDescription(numericScore);
+        renderFeedbackCards(feedback);
+        followUpText.textContent = followUpQuestion;
+
+        results.classList.add("visible");
+        resultsPlaceholder.style.display = "none";
+        resultsSuccess.textContent = "Evaluation complete.";
+        resultsSuccess.style.display = "block";
+
+        updateActionButtons();
+        updateSessionBar();
+
+        setTimeout(() => {
+          feedbackSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 100);
+      } catch (error) {
+        console.error("Error evaluating answer:", error);
+        showAnswerError("Could not evaluate the answer. Please try again.");
+      } finally {
+        setAnswerLoading(false);
+        updateActionButtons();
+        updateAnswerHint();
+        updateSessionBar();
+      }
+    }
+
+    function clearAnswer() {
+      answerInput.value = "";
+      showAnswerError("");
+      updateWritingMetrics();
+      updateActionButtons();
+      updateAnswerHint();
+      updateSessionBar();
+    }
+
+    function resetSession() {
+      currentQuestion = "";
+      currentGuidelines = [];
+      latestEvaluation = null;
+      answerInput.value = "";
+      questionBox.innerHTML = '<span class="placeholder">No question loaded yet. Click the button below to begin.</span>';
+      showQuestionError("");
+      showAnswerError("");
+      resetResults();
+      updateWritingMetrics();
+      updateActionButtons();
+      updateAnswerHint();
+      updateSessionBar();
+    }
+
+    async function tryAnotherQuestion() {
+      answerInput.value = "";
+      updateWritingMetrics();
+      updateActionButtons();
+      updateAnswerHint();
+      await getInterviewQuestion();
+    }
+
+    async function copyFeedback() {
+      if (!latestEvaluation) return;
+
+      const lines = [
+        "AI Interview Coaching Feedback",
+        "",
+        `Question: ${latestEvaluation.question}`,
+        "",
+        `Answer Score: ${latestEvaluation.score}`,
+        "",
+        "Feedback:"
+      ];
+
+      latestEvaluation.feedback.forEach((item, index) => {
+        lines.push(`${index + 1}. ${item}`);
+      });
+
+      lines.push("");
+      lines.push(`Follow-up Question: ${latestEvaluation.followUpQuestion}`);
+
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        resultsSuccess.textContent = "Feedback copied to clipboard.";
+        resultsSuccess.style.display = "block";
+      } catch (error) {
+        console.error("Copy failed:", error);
+        resultsSuccess.textContent = "Could not copy feedback automatically. Please copy it manually.";
+        resultsSuccess.style.display = "block";
+      }
+    }
+
+    getQuestionBtn.addEventListener("click", getInterviewQuestion);
+    submitAnswerBtn.addEventListener("click", submitAnswer);
+    clearBtn.addEventListener("click", clearAnswer);
+    tryAnotherBtn.addEventListener("click", tryAnotherQuestion);
+    copyFeedbackBtn.addEventListener("click", copyFeedback);
+    resetSessionBtn.addEventListener("click", resetSession);
+
+    answerInput.addEventListener("input", () => {
+      updateWritingMetrics();
+      updateActionButtons();
+      updateAnswerHint();
+    });
+
+    updateWritingMetrics();
+    updateActionButtons();
+    updateAnswerHint();
+    updateSessionBar();
+  </script>
+</body>
+</html>
